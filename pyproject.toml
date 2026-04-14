@@ -1,0 +1,21 @@
+[project]
+name = "code-2026-urbino-intro-agentic-ai"
+version = "0.1.0"
+description = "Introduction to Agentic AI - Course material for Urbino 2026"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain==1.2.15",
+    "openai",
+    "langchain-openai",
+    "matplotlib>=3.10.8",
+    "streamlit"
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
