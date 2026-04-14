@@ -69,6 +69,32 @@ uv run python src/0_models/call_via_openai.py
 ## Lesson Progression
 
 1. **Models** (`src/0_models/`) - Basic LLM interactions with Ollama
+This section covers four key ways to interact with LLMs:
+- **Direct OpenAI API**: Using the OpenAI Python SDK to call local Ollama models (`call_via_openai.py`).
+- **LangChain Integration**: Leveraging LangChain abstractions for model communication (`call_via_langchain.py`).
+- **Prompt Engineering**: Comparing Zero-Shot and Few-Shot techniques for classification tasks (`prompt_engineering.py`).
+- **Structured Output**: Forcing the LLM to return data in a specific Pydantic schema (`structured_output.py`).
+
+Each example can be run directly using `uv`:
+
+```bash
+uv run python src/0_models/call_via_openai.py
+# or
+uv run python src/0_models/call_via_langchain.py
+# etc...
+```
+
 2. **Memory** (`src/1_memory/`) - Managing conversation state and history
+Understanding how to maintain context in a stateless LLM environment. 
+- **Short-Term Memory**: Implementation of a message sliding window to keep context within token limits (`memory_example.py`).
+- **Stateful vs Stateless Agents**: Demonstrating why memory is essential for coherent multi-turn conversations.
+
 3. **Tools** (`src/2_tools/`) - Creating and integrating custom tools
+Extending LLM capabilities by allowing them to call local Python functions.
+- **Date/Time Tool**: A simple example of function calling to retrieve real-time information (`datetime_tools.py`).
+- **Plotting Tool**: An advanced tool that allows the LLM to generate visual charts (bar, pie, line) using `matplotlib` (`plot_tools.py`).
+
 4. **Agents** (`src/3_agents/`) - Building autonomous agentic workflows
+Combining models, memory, and tools into a fully autonomous system.
+- **Shared Agent Logic**: Common utilities for chart generation and file management (`drawing_agent_shared.py`).
+- **GUI Drawing Agent**: A full **Streamlit** application featuring a persistent, tool-enabled agent that creates and modifies visualizations based on natural language (`gui_drawing_agent.py`).

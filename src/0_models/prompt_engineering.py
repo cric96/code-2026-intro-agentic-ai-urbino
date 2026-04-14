@@ -5,10 +5,11 @@ from langchain_openai import ChatOpenAI
 
 def food_classifier_zero_shot(input: str, llm: ChatOpenAI) -> str:
     """
-    A simple zero-shot classifier which, giving a sentence about food,
-    classifies it into one of the following categories:
-    - "fast food"
-    - "healthy food"
+    A simple zero-shot classifier. 
+    Zero-shot means we give the model a task without any examples of how to perform it.
+    It relies entirely on the model's pre-trained knowledge and instructions.
+    
+    Note: Small models often struggle with zero-shot instructions or output formatting.
     """
     
     prompt = f"""
@@ -52,10 +53,10 @@ for i in range(interactions):
 
 def food_classifier_few_shot(input: str, llm: ChatOpenAI) -> str:
     """
-    A simple few-shot classifier which, giving a sentence about food,
-    classifies it into one of the following categories:
-    - fast food
-    - healthy food
+    A simple few-shot classifier. 
+    Unlike zero-shot, we provide explicit examples of inputs and desired outputs.
+    This helps the model understand the exact format and nuance required,
+    especially for smaller models that might struggle with abstract instructions.
     """
     
     examples = [

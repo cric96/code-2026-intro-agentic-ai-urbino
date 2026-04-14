@@ -40,6 +40,7 @@ st.title("🎨 Interactive Drawing Agent")
 st.write("Ask the agent to draw or modify a chart! Thanks to memory, it will remember previous data.")
 
 # Initialize UI and chat state (unique thread ID per session)
+# thread_id is crucial for LangGraph/MemorySaver to track separate conversations.
 if "thread_id" not in st.session_state:
     st.session_state.thread_id = str(uuid.uuid4())
 if "messages" not in st.session_state:
@@ -48,6 +49,10 @@ if "messages" not in st.session_state:
 # 3. LLM and Agent Setup with Memory
 @st.cache_resource
 def get_agent():
+    """
+    Creates the agent and caches it so it's not re-initialized on every Streamlit rerun.
+    We use MemorySaver to persist the state across different interactions within the same thread.
+    """
     memory = MemorySaver()
     llm = build_local_chat_model()
     return create_agent(
@@ -83,7 +88,9 @@ if user_input := st.chat_input("Ex: Create a chart for January=10, February=20")
             # Track which images exist before the call
             png_before = chart_image_snapshot()
             
-            # Agent call passing the thread_id
+            # Agent call passing the thread_id.
+            # The 'thread_id' is used by the checkpointer (MemorySaver) to retrieve 
+            # the specific conversation history for this session.
             config = {"configurable": {"thread_id": st.session_state.thread_id}}
             response = agent.invoke({"messages": [("user", user_input)]}, config=config)
             

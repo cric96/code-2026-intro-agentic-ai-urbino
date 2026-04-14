@@ -3,7 +3,13 @@ from langchain.messages import AIMessage, SystemMessage, HumanMessage
 
 
 class ShortTermMemory:
+    """
+    Manages a sliding window of conversation history.
+    This ensures the context sent to the LLM doesn't grow indefinitely,
+    which would eventually exceed the model's token limit.
+    """
     def __init__(self, system_prompt: str, max_turns: int = 20):
+        # We always keep the system prompt at the beginning to maintain agent behavior.
         self._history: list = [SystemMessage(content=system_prompt)]
         self._max_turns = max_turns
 
@@ -15,9 +21,13 @@ class ShortTermMemory:
         self._history.append(AIMessage(content=content))
 
     def _trim(self) -> None:
-        # Keep system message + last max_turns pairs
+        """
+        Trims the history to keep only the system message and the last N turns.
+        One 'turn' typically includes one human message and one AI message.
+        """
+        # Keep system message (index 0) + last max_turns * 2 messages
         if len(self._history) > 1 + self._max_turns * 2:
-            self._history = [self._history] + self._history[-(self._max_turns * 2):]
+            self._history = [self._history[0]] + self._history[-(self._max_turns * 2):]
 
     @property
     def messages(self) -> list:
